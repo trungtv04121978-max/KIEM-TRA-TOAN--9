@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kiểm tra cuối HK1 – Toán 9</title>
+<style>
+:root{--bg:#f4f6fb;--c:#fff;--t:#1d2433;--m:#667;--p:#2563eb;--ok:#16a34a;--no:#dc2626;--b:#d9deea}
+@media(prefers-color-scheme:dark){:root{--bg:#10131a;--c:#1a1f2b;--t:#e8ecf5;--m:#9aa3b8;--b:#2b3345}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--t);font:16px/1.5 system-ui,sans-serif}
+.w{max-width:720px;margin:0 auto;padding:12px 12px 90px}
+.card{background:var(--c);border:1px solid var(--b);border-radius:12px;padding:14px;margin:12px 0}
+h1{font-size:20px;margin:8px 0}h2{font-size:17px;margin:18px 0 4px}.m{color:var(--m);font-size:14px}
+input[type=text],select,textarea{width:100%;padding:12px;font:inherit;border:1px solid var(--b);border-radius:8px;background:var(--bg);color:var(--t);margin:6px 0}
+button{font:inherit;cursor:pointer}.btn{width:100%;padding:14px;border:0;border-radius:10px;background:var(--p);color:#fff;font-weight:600;margin-top:8px}
+.o{display:block;width:100%;text-align:left;padding:10px 12px;margin:6px 0;border:1px solid var(--b);border-radius:8px;background:var(--bg);color:var(--t)}
+.o.s{border-color:var(--p);background:color-mix(in srgb,var(--p) 15%,transparent);font-weight:600}
+.tf{display:flex;gap:8px;align-items:center;margin:8px 0}.tf span{flex:1}.tf button{padding:8px 14px;border:1px solid var(--b);border-radius:8px;background:var(--bg);color:var(--t)}
+.tf button.s{background:var(--p);color:#fff;border-color:var(--p)}
+#bar{position:sticky;top:0;z-index:5;background:var(--c);border-bottom:1px solid var(--b);padding:8px 12px;display:flex;justify-content:space-between;font-weight:600}
+.big{font-size:44px;font-weight:700;color:var(--p);text-align:center}
+.ok{color:var(--ok)}.no{color:var(--no)}details{margin:6px 0}summary{cursor:pointer;font-weight:600}
+.hide{display:none}.gd{border-left:6px solid var(--ok)!important;background:color-mix(in srgb,var(--ok) 13%,var(--c))!important}.bd{border-left:6px solid #eab308!important;background:color-mix(in srgb,#eab308 22%,var(--c))!important}.it{padding:6px 8px;margin:6px 0;border-radius:8px}.sol{white-space:pre-line}.sub{position:fixed;bottom:10px;left:12px;right:12px;width:auto;max-width:696px;margin:0 auto;z-index:6;background:var(--ok);box-shadow:0 2px 10px #0004}.th{display:inline-block;position:relative;margin:6px 6px 0 0}.th img{width:84px;height:84px;object-fit:cover;border-radius:8px;border:1px solid var(--b)}.th b{position:absolute;top:-6px;right:-6px;background:var(--no);color:#fff;border-radius:50%;width:22px;height:22px;text-align:center;line-height:22px;font-size:14px}
+</style></head><body>
+<div id="bar" class="hide"><span id="who"></span><span id="tm"></span></div>
+<div class="w">
+<section id="s1">
+<h1>ĐỀ KIỂM TRA CUỐI HỌC KỲ I – TOÁN 9</h1>
+<p class="m">Năm học 2026 – 2027 · Thời gian 90 phút · Thang điểm 10</p>
+<div class="card">
+<label>Họ và tên</label><input type="text" id="nm" placeholder="Nguyễn Văn A" autocomplete="name">
+<label>Lớp</label><input type="text" id="cl" placeholder="Ví dụ: 9A1" autocapitalize="characters">
+<p class="m">Nhập đủ họ tên và lớp mới được làm bài. Đồng hồ bắt đầu chạy khi bấm "Bắt đầu". Phần I–III chấm tự động (7 điểm), Phần IV tự luận (3 điểm) do giáo viên chấm.</p>
+<button class="btn" onclick="start()">Bắt đầu làm bài</button>
+<p id="er" class="no"></p></div>
+</section>
+<section id="s2" class="hide"><div id="qs"></div>
+<button class="btn sub" onclick="submit()">✔ NỘP BÀI (nộp sớm được, không cần chờ hết giờ)</button></section>
+<section id="s3" class="hide"></section>
+</div>
+<script>
+const API="DAN_URL_APPS_SCRIPT_VAO_DAY"; // URL Web App của Google Apps Script
+const MIN=90;
+const MC=[
+["Cặp số nào sau đây là một nghiệm của phương trình 2x − y = 3?",["(1; −1)","(2; 1)","(0; 3)","(3; 0)"],"AB"],
+["Hệ phương trình { x + y = 4 ; 2x − y = 2 } có nghiệm duy nhất (x; y) là:",["(2; 2)","(1; 3)","(2; 0)","(3; 1)"],"A"],
+["Cho a > b. Khẳng định nào sau đây là ĐÚNG?",["a + 5 < b + 5","−3a > −3b","2a − 1 > 2b − 1","a − 2 < b − 2"],"C"],
+["Bất phương trình 3x − 6 > 0 có tập nghiệm là:",["x > 2","x < 2","x ≥ 2","x ≤ 2"],"A"],
+["Biểu thức √(2x − 4) xác định khi và chỉ khi:",["x > 2","x ≥ 2","x ≤ 2","x ≠ 2"],"B"],
+["Giá trị của căn bậc ba ∛(−64) bằng:",["4","−4","8","−8"],"B"],
+["Kết quả rút gọn của A = √12 − √27 + 2√3 là:",["√3","2√3","−√3","0"],"A"],
+["Cho tam giác ABC vuông tại A có góc B = α. Tỉ số lượng giác sin α bằng:",["AB / BC","AC / BC","AC / AB","AB / AC"],"B"],
+["Cho tam giác ABC vuông tại A có AB = 6 cm, AC = 8 cm. Giá trị của tan B bằng:",["3/4","4/3","3/5","4/5"],"B"],
+["Cho đường tròn (O; 5 cm) và dây AB = 8 cm. Khoảng cách từ tâm O đến dây AB bằng:",["3 cm","4 cm","2 cm","1 cm"],"A"],
+["Cho đường tròn (O; 4 cm) và đường thẳng d cách O một khoảng h = 3 cm. Vị trí tương đối của d và (O) là:",["Tiếp xúc nhau","Cắt nhau tại 2 điểm","Không giao nhau","Đồng tâm"],"B"],
+["Cho đường tròn (O; R = 6 cm). Độ dài cung tròn 60° của đường tròn đó là:",["π cm","2π cm","3π cm","6π cm"],"B"]];
+const TF=[
+["Câu 13. Cho P = ( √x/(√x − 1) − 1/(x − √x) ) : 1/(√x + 1) với x > 0, x ≠ 1.",[
+["ĐKXĐ của P là x > 0 và x ≠ 1.","Đ"],
+["Với x > 0, x ≠ 1: √x/(√x − 1) − 1/(x − √x) = (x − 1)/(√x(√x − 1)).","Đ"],
+["P sau khi rút gọn có kết quả P = (√x + 1)²/√x.","Đ"],
+["Với mọi x > 1, giá trị của P luôn lớn hơn 2.","Đ"]]],
+["Câu 14. Cho (O; R = 5 cm) và điểm A nằm ngoài đường tròn sao cho OA = 13 cm. Từ A kẻ tiếp tuyến AB (B là tiếp điểm).",[
+["Tam giác ABO vuông tại B.","Đ"],
+["Độ dài tiếp tuyến AB = 12 cm.","Đ"],
+["Kẻ đường cao BH của tam giác ABO (H ∈ OA). Độ dài OH = 25/13 cm.","Đ"],
+["Diện tích hình quạt tròn giới hạn bởi hai bán kính OB, OC (AC là tiếp tuyến thứ hai) có góc ở tâm BOC = 120°.","S"]]]];
+const SA=[
+["Câu 15. Cho hệ { 2x + 3y = 7 ; x − y = 1 } có nghiệm (x₀; y₀). Tính T = x₀² + y₀².",5,"5"],
+["Câu 16. Tìm nghiệm nguyên dương nhỏ nhất của bất phương trình 2(x − 3) + 5 > 4x − 1.",null,"(đề có lỗi – tính điểm cho mọi học sinh)"],
+["Câu 17. Thang dài 4 m tựa tường, tạo với mặt đất góc 65°. Đỉnh thang cao bao nhiêu mét? (làm tròn đến chữ số thập phân thứ nhất)",3.6,"3,6 m"],
+["Câu 18. Vệ tinh quay quanh Trái Đất ở độ cao 600 km, bán kính Trái Đất R = 6400 km. Tính quãng đường vệ tinh đi được sau 1 vòng (π ≈ 3,14, làm tròn đến hàng đơn vị km).",43960,"43 960 km"]];
+const TL=[
+["Bài 1 (1,0đ). Hai lớp 9A và 9B được giao chỉ tiêu trồng tổng cộng 110 cây xanh. Thực tế 9A vượt mức 15%, 9B vượt mức 10% nên cả hai lớp trồng được 124 cây. Hỏi theo chỉ tiêu ban đầu mỗi lớp phải trồng bao nhiêu cây?",
+"• Gọi x, y là số cây được giao theo chỉ tiêu của 9A, 9B (x, y ∈ ℕ*, x, y < 110). Tổng chỉ tiêu 110 cây: x + y = 110 (1). (0,25đ)\n• 9A vượt 15% trồng 1,15x cây; 9B vượt 10% trồng 1,10y cây; cả hai trồng 124 cây: 1,15x + 1,10y = 124 (2). (0,25đ)\n• Hệ { x + y = 110 ; 1,15x + 1,10y = 124 } ⇔ { 1,10x + 1,10y = 121 ; 1,15x + 1,10y = 124 } ⇒ 0,05x = 3. (0,25đ)\n• ⇒ x = 60 (thỏa mãn), thay vào (1) ⇒ y = 50 (thỏa mãn). Vậy chỉ tiêu lớp 9A là 60 cây, lớp 9B là 50 cây. (0,25đ)"],
+["Bài 2 (1,0đ). Cho A = ( √x/(√x + 2) + 2/(√x − 2) ) : (x + 4)/(√x + 2) với x ≥ 0, x ≠ 4.\na) Rút gọn A. b) Tìm các giá trị nguyên của x để A nhận giá trị nguyên.",
+"a) Với x ≥ 0, x ≠ 4: ngoặc thứ nhất = (√x(√x − 2) + 2(√x + 2)) / ((√x + 2)(√x − 2)) = (x + 4)/(x − 4). (0,25đ)\nA = (x + 4)/(x − 4) · (√x + 2)/(x + 4) = (√x + 2)/((√x + 2)(√x − 2)) = 1/(√x − 2). (0,25đ)\nb) A = 1/(√x − 2) ∈ ℤ thì (√x − 2) là ước của 1, Ư(1) = {1; −1}. (0,25đ)\nTH1: √x − 2 = 1 ⇔ x = 9 (tmđk). TH2: √x − 2 = −1 ⇔ x = 1 (tmđk). Vậy x ∈ {1; 9}. (0,25đ)"],
+["Bài 3 (1,0đ). Cho (O; R), M nằm ngoài (O). Kẻ hai tiếp tuyến MA, MB (A, B là tiếp điểm), H = MO ∩ AB.\na) Chứng minh MO ⊥ AB tại H; tính OH, MA theo R biết MO = 2R.\nb) Kẻ đường kính AD; MD cắt (O) tại C (C ≠ D). Chứng minh MC·MD = MH·MO và ΔMHC ∽ ΔMDO.",
+"a) MA = MB (hai tiếp tuyến cắt nhau) ⇒ M thuộc trung trực của AB; OA = OB = R ⇒ O thuộc trung trực của AB ⇒ MO là trung trực của AB ⇒ MO ⊥ AB tại H.\nΔMAO vuông tại A, đường cao AH: MA = √(MO² − OA²) = √(4R² − R²) = R√3; OA² = OH·MO ⇒ R² = OH·2R ⇒ OH = R/2. (0,5đ)\nb) ΔMAO vuông tại A, đường cao AH ⇒ MA² = MH·MO (1).\nΔMAC và ΔMDA có góc M chung, góc MAC = góc MDA (góc tạo bởi tiếp tuyến và dây cung cùng chắn cung AC) ⇒ ΔMAC ∽ ΔMDA (g.g) ⇒ MA/MD = MC/MA ⇒ MA² = MC·MD (2).\nTừ (1), (2): MC·MD = MH·MO ⇒ MC/MO = MH/MD. ΔMHC và ΔMDO có góc M chung và MC/MO = MH/MD ⇒ ΔMHC ∽ ΔMDO (c.g.c). (0,5đ)"]];
+const L="ABCD";let S=null,tid=null;const IMG={0:[],1:[],2:[]};
+const $=i=>document.getElementById(i);
+const esc=s=>s.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function save(){localStorage.setItem("kt9",JSON.stringify(S))}
+function start(){const n=$("nm").value.trim().replace(/\s+/g," "),c=$("cl").value.trim().toUpperCase().replace(/\s/g,"");
+ if(n.split(" ").length<2||!c){$("er").textContent="Vui lòng nhập đầy đủ họ tên (có cả họ và tên) và lớp.";return}
+ S={n,c,t0:Date.now(),a:{},done:false};save();run()}
+function run(){$("s1").classList.add("hide");$("s2").classList.remove("hide");$("bar").classList.remove("hide");
+ $("who").textContent=S.n+" – "+S.c;draw();tick();tid=setInterval(tick,1000)}
+function tick(){const r=MIN*60-Math.floor((Date.now()-S.t0)/1000);if(r<=0){clearInterval(tid);submit(true);return}
+ $("tm").textContent="⏱ "+String(Math.floor(r/60)).padStart(2,"0")+":"+String(r%60).padStart(2,"0")}
+function draw(){let h='<h2>PHẦN I. Trắc nghiệm nhiều lựa chọn (3,0 điểm)</h2>';
+ MC.forEach((q,i)=>{h+=`<div class="card"><b>Câu ${i+1}.</b> ${q[0]}`+q[1].map((o,j)=>`<button class="o ${S.a["m"+i]==L[j]?"s":""}" onclick="pick('m${i}','${L[j]}')">${L[j]}. ${o}</button>`).join("")+`</div>`});
+ h+='<h2>PHẦN II. Đúng / Sai (2,0 điểm)</h2>';
+ TF.forEach((q,i)=>{h+=`<div class="card"><b>${q[0]}</b>`+q[1].map((x,j)=>{const k="t"+i+j,v=S.a[k];return `<div class="tf"><span>${"abcd"[j]}) ${x[0]}</span><button class="${v=="Đ"?"s":""}" onclick="pick('${k}','Đ')">Đúng</button><button class="${v=="S"?"s":""}" onclick="pick('${k}','S')">Sai</button></div>`}).join("")+`</div>`});
+ h+='<h2>PHẦN III. Trả lời ngắn (2,0 điểm)</h2>';
+ SA.forEach((q,i)=>{h+=`<div class="card"><b>${q[0]}</b><input type="text" inputmode="decimal" placeholder="Đáp số" value="${esc(S.a["s"+i]||"")}" oninput="S.a['s${i}']=this.value;save()"></div>`});
+ h+='<h2>PHẦN IV. Tự luận (3,0 điểm)</h2><p class="m">Gõ lời giải (hoặc làm ra giấy nộp cho giáo viên). Phần này giáo viên chấm.</p>';
+ TL.forEach((q,i)=>{h+=`<div class="card"><b>${esc(q[0]).replace(/\n/g,"<br>")}</b><textarea rows="6" placeholder="Lời giải..." oninput="S.a['l${i}']=this.value;save()">${esc(S.a["l"+i]||"")}</textarea><label class="btn" style="display:block;text-align:center;background:var(--ok)">📷 Chụp / chọn ảnh bài làm trên giấy (tối đa 3 ảnh)<input type="file" accept="image/*" multiple hidden onchange="addImgs(${i},this.files);this.value=''"></label><div id="im${i}"></div></div>`});
+ $("qs").innerHTML=h;[0,1,2].forEach(drawImg)}
+function drawImg(i){const d=$("im"+i);if(d)d.innerHTML=IMG[i].map((u,j)=>`<span class="th"><img src="${u}"><b onclick="IMG[${i}].splice(${j},1);drawImg(${i})">×</b></span>`).join("")}
+function addImgs(i,fs){[...fs].forEach(f=>{if(IMG[i].length>=3)return;const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const k=Math.min(1,1400/Math.max(im.width,im.height)),c=document.createElement("canvas");c.width=im.width*k;c.height=im.height*k;c.getContext("2d").drawImage(im,0,0,c.width,c.height);if(IMG[i].length<3)IMG[i].push(c.toDataURL("image/jpeg",.7));drawImg(i)};im.src=r.result};r.readAsDataURL(f)})}
+function pick(k,v){S.a[k]=v;save();const y=scrollY;draw();scrollTo(0,y)}
+function num(s){s=(s||"").replace(/\s/g,"").replace(/[^\d.,-]/g,"");if(/^\d{1,3}(\.\d{3})+$/.test(s))s=s.replace(/\./g,"");return parseFloat(s.replace(",","."))}
+function grade(){let p1=0,p2=0,p3=0,wr=[];
+ MC.forEach((q,i)=>{const a=S.a["m"+i];if(a&&q[2].includes(a))p1+=.25;else wr.push(`Câu ${i+1}: đáp án đúng ${q[2].split("").join(" hoặc ")}`)});
+ TF.forEach((q,i)=>q[1].forEach((x,j)=>{if(S.a["t"+i+j]==x[1])p2+=.25;else wr.push(`Câu ${13+i}${"abcd"[j]}: đáp án đúng là ${x[1]=="Đ"?"Đúng":"Sai"}`)}));
+ SA.forEach((q,i)=>{const v=num(S.a["s"+i]);if(q[1]===null||Math.abs(v-q[1])<.001)p3+=.5;else wr.push(`Câu ${15+i}: đáp số đúng ${q[2]}`)});
+ return{p1,p2,p3,wr}}
+function review(){let h="";
+ MC.forEach((q,i)=>{const a=S.a["m"+i],ok=a&&q[2].includes(a),cr=q[2].split("").join(" hoặc ");
+  h+=`<div class="card ${ok?"gd":"bd"}"><b>Câu ${i+1}.</b> ${q[0]}`+q[1].map((o,j)=>{const c=q[2].includes(L[j]);return `<div>${c?"✅":"▫️"} ${L[j]}. ${o}${a==L[j]?" <b>← bạn chọn</b>":""}</div>`}).join("")+`<div class="m">${ok?"Đúng ✔":(a?"Sai":"Chưa làm")+" · Đáp án đúng: "+cr}</div></div>`});
+ TF.forEach((q,i)=>{h+=`<div class="card"><b>${q[0]}</b>`+q[1].map((x,j)=>{const a=S.a["t"+i+j],ok=a==x[1],w=v=>v=="Đ"?"Đúng":"Sai";return `<div class="it ${ok?"gd":"bd"}">${"abcd"[j]}) ${x[0]}<div class="m">Bạn chọn: ${a?w(a):"chưa làm"} · Đáp án: <b>${w(x[1])}</b> ${ok?"✔":""}</div></div>`}).join("")+`</div>`});
+ SA.forEach((q,i)=>{const v=S.a["s"+i]||"",ok=q[1]===null||Math.abs(num(v)-q[1])<.001;h+=`<div class="card ${ok?"gd":"bd"}"><b>${q[0]}</b><div>Bạn trả lời: <b>${v.trim()?esc(v):"(chưa làm)"}</b></div><div class="m">Đáp án: <b>${q[2]}</b> ${ok?"✔ Đúng":""}</div></div>`});
+ return h}
+const f=x=>String(+x.toFixed(2)).replace(".",",");
+async function submit(auto){if(!auto){const un=MC.filter((q,i)=>!S.a["m"+i]).length+TF.reduce((n,q,i)=>n+q[1].filter((x,j)=>!S.a["t"+i+j]).length,0)+SA.filter((q,i)=>!(S.a["s"+i]||"").trim()).length;if(!confirm(un?`Bạn còn ${un} ý/câu trắc nghiệm chưa làm. Vẫn nộp bài?`:"Bạn chắc chắn muốn nộp bài?"))return}
+ clearInterval(tid);const g=grade(),tn=g.p1+g.p2+g.p3,used=Math.min(MIN*60,Math.floor((Date.now()-S.t0)/1000));
+ const rec={ten:S.n,lop:S.c,p1:g.p1,p2:g.p2,p3:g.p3,tn,phut:Math.round(used/6)/10,tl:[0,1,2].map(i=>S.a["l"+i]||"").join("\n---\n"),bai:JSON.stringify(S.a),anh:[0,1,2].flatMap(b=>IMG[b].map(d=>({b,d})))};
+ $("s2").classList.add("hide");$("bar").classList.add("hide");$("s3").classList.remove("hide");
+ $("s3").innerHTML=`<h1>Kết quả</h1><div class="card"><p><b>${esc(S.n)}</b> – Lớp ${esc(S.c)}</p><div class="big">${f(tn)} / 7,0</div><p class="m" style="text-align:center">Điểm trắc nghiệm (Phần I–III). Phần IV tự luận (3,0 điểm) do giáo viên chấm sau.${rec.anh.length?` Đã đính kèm ${rec.anh.length} ảnh bài làm.`:""}</p>
+ <p>Phần I: <b>${f(g.p1)}</b>/3 · Phần II: <b>${f(g.p2)}</b>/2 · Phần III: <b>${f(g.p3)}</b>/2</p><p id="st" class="m">Đang gửi bài...</p></div>
+ <h2>Xem lại bài làm</h2><p class="m">🟩 Xanh: câu đúng · 🟨 Vàng: câu sai hoặc chưa làm</p>${review()}
+ <h2>Gợi ý lời giải phần tự luận (theo đáp án)</h2>${TL.map(q=>`<div class="card"><b>${esc(q[0]).replace(/\n/g,"<br>")}</b><p class="sol">${esc(q[1])}</p></div>`).join("")}`;
+ localStorage.removeItem("kt9");
+ try{if(API.startsWith("DAN_"))throw 0;await fetch(API,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain"},body:JSON.stringify(rec)});
+  $("st").innerHTML='<span class="ok">✔ Bài làm đã được gửi cho giáo viên.</span>'}
+ catch(e){$("st").innerHTML='<span class="no">⚠ Chưa gửi được bài. Hãy chụp màn hình kết quả này gửi giáo viên.</span>'}}
+try{const o=JSON.parse(localStorage.getItem("kt9")||"null");if(o&&Date.now()-o.t0<MIN*60000){S=o;run()}}catch(e){}
+</script></body></html>
